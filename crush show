@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03070a">
+<meta name="description" content="cryptocrushshow VIP 9 — private allocator room. Lifetime access.">
+<title>cryptocrushshow — VIP 9 access</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2303070a'/%3E%3Cpath d='M12 4 5 8v8l7 4 7-4V8l-7-4Z' fill='none' stroke='%2300ff9d' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+:root{--void:#03070a;--panel:rgba(9,18,15,.72);--line:rgba(0,255,157,.14);--line-2:rgba(0,255,157,.28);
+--em:#00ff9d;--em-2:#00c97c;--txt:#e9f7f0;--mut:#79968a;--dim:#4d6157;--err:#ff6b8a;--warn:#ffc65c;--r:20px;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);min-height:100vh}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.stage{position:relative;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--void);color:var(--txt);border-radius:26px;overflow:hidden;isolation:isolate;padding-bottom:8px}
+.bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:-20% -10%;background:radial-gradient(46% 38% at 18% 8%,rgba(0,255,157,.22),transparent 68%),radial-gradient(40% 34% at 88% 22%,rgba(0,201,124,.16),transparent 70%),radial-gradient(60% 44% at 50% 108%,rgba(0,255,157,.14),transparent 72%);filter:blur(18px);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-3%,4%,0) scale(1.12)}}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,157,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 62% at 50% 24%,#000 25%,transparent 88%);-webkit-mask-image:radial-gradient(80% 62% at 50% 24%,#000 25%,transparent 88%)}
+.grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
+.shell{position:relative;max-width:660px;margin:0 auto;padding:22px 20px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(0,255,157,.24),rgba(0,255,157,.05));border:1px solid var(--line-2);box-shadow:0 0 26px rgba(0,255,157,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+.mark svg{width:19px;height:19px;stroke:var(--em);fill:none;stroke-width:1.9}
+.wordmark{font-family:Sora;font-weight:700;font-size:14px;letter-spacing:-.01em;line-height:1.15}
+.wordmark small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.22em;color:var(--em);text-transform:uppercase;font-weight:500;margin-top:3px;opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--em);border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(0,255,157,.05);white-space:nowrap}
+.pill.off{color:var(--warn);border-color:rgba(255,198,92,.35);background:rgba(255,198,92,.07)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.75)}}
+.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}
+.seg .bar{height:2px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}
+.seg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em-2),var(--em));transition:width .5s cubic-bezier(.4,0,.2,1)}
+.seg.done .bar i,.seg.on .bar i{width:100%}
+.seg .lab{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:8px;transition:color .3s}
+.seg.on .lab{color:var(--em)}.seg.done .lab{color:var(--mut)}
+.step{display:none;animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.step.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 26px 70px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--em);margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:16px;height:1px;background:var(--em);opacity:.6}
+h1{font-family:Sora;font-size:34px;line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;font-weight:800}
+h1 em{font-style:normal;color:var(--em);text-shadow:0 0 30px rgba(0,255,157,.4)}
+.lede{color:var(--mut);font-size:14.5px;line-height:1.6;margin:0 0 22px;max-width:46ch}
+.proof{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(0,255,157,.045);margin-bottom:24px}
+.stack{display:flex;flex:none}
+.stack span{width:27px;height:27px;border-radius:50%;border:2px solid #07110d;margin-left:-9px;display:grid;place-items:center;font-family:Sora;font-size:10px;font-weight:700;color:#04120c}
+.stack span:first-child{margin-left:0}
+.stack span:nth-child(1){background:linear-gradient(140deg,#00ff9d,#00a86b)}
+.stack span:nth-child(2){background:linear-gradient(140deg,#7bffcb,#00c97c)}
+.stack span:nth-child(3){background:linear-gradient(140deg,#b7ffe0,#22e59a)}
+.stack span:nth-child(4){background:linear-gradient(140deg,#eafff5,#5effb9)}
+.proof-txt{font-size:12.5px;line-height:1.45;color:var(--mut)}
+.proof-txt b{color:var(--txt);font-weight:600}
+#count{font-family:"JetBrains Mono",monospace;color:var(--em);font-weight:700;font-variant-numeric:tabular-nums}
+.field{margin-bottom:15px}
+.field label{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.wrap{position:relative}
+.wrap>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:1.8;transition:stroke .25s;pointer-events:none}
+input{width:100%;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 14px 14px 42px;color:var(--txt);font-family:Inter;font-size:14.5px;transition:border-color .22s,box-shadow .22s,background .22s;outline:none}
+input::placeholder{color:#465a50}
+input:focus{border-color:var(--line-2);background:rgba(0,255,157,.05);box-shadow:0 0 0 4px rgba(0,255,157,.1)}
+.wrap:focus-within>svg{stroke:var(--em)}
+.wrap.bad input{border-color:rgba(255,107,138,.55);box-shadow:0 0 0 4px rgba(255,107,138,.09)}
+.err{font-size:11.5px;color:var(--err);margin-top:6px;display:none}
+.err.on{display:block}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;cursor:pointer;color:var(--dim);display:grid;place-items:center;border-radius:8px}
+.eye:hover{color:var(--em)}.eye svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.meter{display:flex;gap:4px;margin-top:8px}
+.meter i{height:2px;flex:1;border-radius:2px;background:rgba(255,255,255,.1);transition:background .3s}
+.meter.s1 i:nth-child(1){background:#ff6b8a}
+.meter.s2 i:nth-child(-n+2){background:#ffd166}
+.meter.s3 i:nth-child(-n+3){background:#7bffcb}
+.meter.s4 i{background:var(--em)}
+.btn{width:100%;border:0;border-radius:12px;padding:16px 18px;cursor:pointer;font-family:Sora;font-weight:700;font-size:14.5px;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .18s,box-shadow .25s,filter .25s}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
+.btn-main{background:linear-gradient(180deg,var(--em),var(--em-2));color:#02150d;box-shadow:0 14px 34px -12px rgba(0,255,157,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 20px 42px -12px rgba(0,255,157,.85)}
+.btn-main:disabled{filter:grayscale(.35) brightness(.75);cursor:progress;transform:none}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.14);color:var(--txt);font-size:13px;padding:13px}
+.btn-ghost:hover{border-color:var(--line-2);color:var(--em)}
+.btn-sm{padding:10px 13px;font-size:12px;width:auto;border-radius:9px}
+.link{background:none;border:0;color:var(--mut);font-size:12.5px;cursor:pointer;font-family:Inter;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--em)}
+.fine{font-size:11px;color:var(--dim);line-height:1.6;margin:16px 0 0;text-align:center}
+.fine b{color:var(--mut);font-weight:500}
+.price-row{display:flex;align-items:flex-end;gap:12px;margin:6px 0 4px}
+.price{font-family:"JetBrains Mono",monospace;font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.price span{font-size:22px;color:var(--mut);font-weight:500}
+.was{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--dim);text-decoration:line-through;padding-bottom:9px}
+.save{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#02150d;background:var(--em);border-radius:5px;padding:4px 7px;margin-bottom:12px;font-weight:700}
+.feats{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:11px}
+.feats li{display:flex;gap:10px;font-size:13.5px;color:#c4d9cf;line-height:1.45}
+.feats svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--em);fill:none;stroke-width:2.4}
+.feats li.off{color:var(--dim)}.feats li.off svg{stroke:var(--dim)}
+.pays{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.pay{flex:1;min-width:74px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 8px;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);transition:.22s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pay:hover{border-color:var(--line-2);color:var(--txt)}
+.pay.on{background:rgba(0,255,157,.12);border-color:var(--em);color:var(--em);box-shadow:0 0 0 3px rgba(0,255,157,.09)}
+.vip-card{position:relative;border-radius:var(--r);padding:2px;background:conic-gradient(from 0deg,rgba(0,255,157,.9),rgba(0,255,157,.05) 25%,rgba(123,255,203,.7) 50%,rgba(0,255,157,.05) 75%,rgba(0,255,157,.9));box-shadow:0 0 60px -18px rgba(0,255,157,.55)}
+.vip-card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from 0deg,var(--em),transparent 30%,var(--em) 55%,transparent 80%,var(--em));animation:rot 6s linear infinite;filter:blur(9px);opacity:.5;z-index:0}
+@keyframes rot{to{transform:rotate(360deg)}}
+.vip-inner{position:relative;z-index:1;background:#050f0b;border-radius:calc(var(--r) - 2px);padding:28px 26px}
+.crown{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(0,255,157,.28),rgba(0,255,157,.06));border:1px solid var(--line-2);margin-bottom:16px;box-shadow:0 0 30px rgba(0,255,157,.3)}
+.crown svg{width:22px;height:22px;stroke:var(--em);fill:none;stroke-width:1.8}
+.seats{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);border:1px solid var(--line-2);border-radius:999px;padding:6px 11px;margin-bottom:14px;background:rgba(0,255,157,.07)}
+.dep-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(0,255,157,.05);margin-bottom:20px}
+.dep-amt{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.dep-amt small{display:block;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-top:3px}
+.dep-rail{display:flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--em);border:1px solid var(--line-2);border-radius:999px;padding:7px 11px;background:rgba(0,0,0,.3);white-space:nowrap}
+.qr-shell{width:100%;display:grid;place-items:center;margin-bottom:16px}
+.qr-frame{position:relative;padding:14px;background:#fff;border-radius:14px;box-shadow:0 0 44px -14px rgba(0,255,157,.7)}
+.qr-frame svg{display:block;width:168px;height:168px;shape-rendering:crispEdges}
+.corner{position:absolute;width:16px;height:16px;border:2px solid var(--em);border-radius:2px}
+.corner.tl{top:-9px;left:-9px;border-right:0;border-bottom:0}
+.corner.tr{top:-9px;right:-9px;border-left:0;border-bottom:0}
+.corner.bl{bottom:-9px;left:-9px;border-right:0;border-top:0}
+.corner.br{bottom:-9px;right:-9px;border-left:0;border-top:0}
+.addr-box{border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(0,0,0,.35);padding:13px 14px;margin-bottom:14px}
+.addr-lbl{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.addr{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.6;color:var(--txt);word-break:break-all}
+.mini-copy{background:rgba(0,255,157,.12);border:1px solid var(--line-2);color:var(--em);font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.2s}
+.mini-copy:hover{background:rgba(0,255,157,.22)}
+.mini-copy svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
+.warn{display:flex;gap:9px;font-size:11.5px;line-height:1.5;color:var(--warn);background:rgba(255,198,92,.07);border:1px solid rgba(255,198,92,.24);border-radius:11px;padding:11px 13px;margin-bottom:18px}
+.warn svg{width:14px;height:14px;flex:none;margin-top:2px;stroke:var(--warn);fill:none;stroke-width:2}
+.warn b{color:#ffe0a3}
+.timer{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.timer b{color:var(--em);font-variant-numeric:tabular-nums;font-size:13px}
+.timer.low b{color:var(--warn)}
+.idcard{position:relative;border-radius:18px;padding:22px;overflow:hidden;background:linear-gradient(150deg,#071a13,#040c09 60%);border:1px solid var(--line-2);box-shadow:0 24px 60px -26px rgba(0,255,157,.35)}
+.idcard::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,157,.22),transparent 70%)}
+.id-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:26px}
+.id-ava{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:16px;color:#02150d;background:linear-gradient(140deg,#00ff9d,#00a86b);box-shadow:0 0 22px rgba(0,255,157,.4)}
+.id-tier{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#02150d;background:var(--em);border-radius:6px;padding:6px 9px;font-weight:700;white-space:nowrap}
+.id-tier.std{background:rgba(255,255,255,.14);color:var(--txt)}
+.id-name{font-family:Sora;font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:3px;word-break:break-word}
+.id-handle{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
+.id-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:15px;border-top:1px dashed rgba(0,255,157,.2);gap:12px}
+.id-lbl{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.id-val{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--txt);letter-spacing:.06em}
+.pulse-ring{width:74px;height:74px;margin:0 auto 22px;position:relative;display:grid;place-items:center}
+.pulse-ring::before,.pulse-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--em);opacity:.5;animation:ring 2.4s ease-out infinite}
+.pulse-ring::after{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(.6);opacity:.7}to{transform:scale(1.5);opacity:0}}
+.pulse-core{width:46px;height:46px;border-radius:50%;background:rgba(0,255,157,.14);border:1px solid var(--line-2);display:grid;place-items:center;box-shadow:0 0 30px rgba(0,255,157,.35)}
+.pulse-core svg{width:20px;height:20px;stroke:var(--em);fill:none;stroke-width:2;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.dep-sum{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(0,255,157,.16);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0;text-align:left}
+.dep-sum div{background:#050f0b;padding:12px 14px}
+.dep-sum dt{font-family:"JetBrains Mono",monospace;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.dep-sum dd{margin:0;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--txt)}
+.q-item{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:15px;margin-bottom:11px;background:rgba(255,255,255,.025);animation:rise .35s both}
+.q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.q-name{font-family:Sora;font-weight:700;font-size:14.5px;letter-spacing:-.01em}
+.q-mail{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--mut);word-break:break-all;margin-top:2px}
+.q-amt{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:700;color:var(--em);white-space:nowrap}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:4px 7px;color:var(--mut)}
+.tag.em{color:var(--em);border-color:var(--line-2);background:rgba(0,255,157,.08)}
+.tag.wait{color:var(--warn);border-color:rgba(255,198,92,.3)}
+.q-acts{display:flex;gap:8px}
+.q-acts .btn{flex:1;padding:10px;font-size:12px;border-radius:9px}
+.btn-approve{background:linear-gradient(180deg,var(--em),var(--em-2));color:#02150d;box-shadow:0 8px 20px -10px rgba(0,255,157,.8)}
+.btn-reject{background:transparent;border:1px solid rgba(255,107,138,.35);color:#ff8fa6}
+.btn-reject:hover{background:rgba(255,107,138,.1)}
+.empty{text-align:center;padding:36px 16px;color:var(--dim);font-size:13px;line-height:1.6;border:1px dashed rgba(255,255,255,.12);border-radius:14px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.stat{border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:11px 10px;text-align:center;background:rgba(255,255,255,.02)}
+.stat b{display:block;font-family:"JetBrains Mono",monospace;font-size:17px;color:var(--txt);font-variant-numeric:tabular-nums}
+.stat span{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.code-input{font-family:"JetBrains Mono",monospace !important;font-size:22px !important;letter-spacing:.5em;text-align:center;padding-left:14px !important;font-weight:700}
+.steps-note{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:99;background:#0b1a13;border:1px solid var(--line-2);color:var(--txt);font-size:12.5px;padding:11px 16px;border-radius:11px;box-shadow:0 18px 44px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.3s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.spin{width:15px;height:15px;border:2px solid rgba(2,21,13,.3);border-top-color:#02150d;border-radius:50%;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (max-width:520px){h1{font-size:28px}.price{font-size:44px}.card{padding:24px 18px}.vip-inner{padding:24px 18px}.pill{display:none}.qr-frame svg{width:150px;height:150px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="bg"></div><div class="grain"></div>
+  <div class="shell">
+    <div class="top">
+      <div class="brand">
+        <div class="mark"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 8v8M9 10.5 12 8l3 2.5"/></svg></div>
+        <div class="wordmark">cryptocrushshow<small>vip 9 · access</small></div>
+      </div>
+      <div class="pill off" id="modePill"><span class="dot"></span><span id="modeTxt">not connected</span></div>
+    </div>
+
+    <div class="rail" id="rail">
+      <div class="seg on"><div class="bar"><i></i></div><div class="lab">identity</div></div>
+      <div class="seg"><div class="bar"><i></i></div><div class="lab">access</div></div>
+      <div class="seg"><div class="bar"><i></i></div><div class="lab">vip 9</div></div>
+    </div>
+
+    <!-- setup -->
+    <section class="step" id="setup">
+      <div class="card">
+        <div class="eyebrow">backend</div>
+        <h1>Connect <em>Supabase</em>.</h1>
+        <p class="lede">Paste your project URL and anon key. They stay in this browser. Signups, payments, and approvals all run through your database.</p>
+        <div class="field"><label for="sbUrl">Project URL</label>
+          <div class="wrap"><input id="sbUrl" placeholder="https://xxxxx.supabase.co" spellcheck="false"></div>
+          <div class="err" id="esbUrl">Must look like https://xxxxx.supabase.co</div>
+        </div>
+        <div class="field"><label for="sbKey">Anon public key</label>
+          <div class="wrap"><input id="sbKey" placeholder="eyJhbGciOi..." spellcheck="false"></div>
+          <div class="err" id="esbKey">Paste the full anon key.</div>
+        </div>
+        <button class="btn btn-main" id="connect" style="margin-top:20px">Connect project<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="fine">Run the <b>schema SQL</b> in Supabase and set your <b>Site URL</b> before going live.</p>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="step" id="s1">
+      <div class="card">
+        <div class="eyebrow">step 01 — identity</div>
+        <h1>Get your <em>seat</em>.</h1>
+        <p class="lede">The room where allocators post the ideas they actually act on. Nothing public, nothing recycled.</p>
+        <div class="proof">
+          <div class="stack"><span>NK</span><span>DM</span><span>SR</span><span>IV</span></div>
+          <div class="proof-txt"><b><span id="count">300,000</span> allocators inside</b><br>joined since the room opened</div>
+        </div>
+        <div class="field"><label for="u">Username</label>
+          <div class="wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="u" autocomplete="username" placeholder="satoshi_jr" spellcheck="false"></div>
+          <div class="err" id="eu">3–20 characters, letters, numbers, underscore.</div>
+        </div>
+        <div class="field"><label for="e">Email</label>
+          <div class="wrap"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+            <input id="e" type="email" autocomplete="email" placeholder="you@desk.xyz" spellcheck="false"></div>
+          <div class="err" id="ee">Enter a valid email address.</div>
+        </div>
+        <div class="field"><label for="p">Password</label>
+          <div class="wrap"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="p" type="password" autocomplete="new-password" placeholder="min. 8 characters">
+            <button class="eye" id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+          <div class="err" id="ep">Password must be at least 8 characters.</div>
+        </div>
+        <button class="btn btn-main" id="go1" style="margin-top:22px">Create account<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="fine">By continuing you accept the <b>house rules</b>. No shilling, no referrals, no exceptions.</p>
+        <button class="link" id="toAdmin1" style="width:100%;text-align:center">admin access →</button>
+      </div>
+    </section>
+
+    <!-- confirm email -->
+    <section class="step" id="sConfirm">
+      <div class="card" style="text-align:center">
+        <div class="pulse-ring"><div class="pulse-core"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div></div>
+        <h1 style="font-size:26px">Confirm <em>email</em>.</h1>
+        <p class="lede" style="margin:0 auto 20px">We sent a link to <b id="cfmMail" style="color:var(--txt)"></b>. Click it, then come back and continue.</p>
+        <button class="btn btn-main" id="cfmDone">I've confirmed — continue</button>
+        <button class="link" id="cfmResend" style="width:100%;text-align:center">resend the link</button>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" id="s2">
+      <div class="card">
+        <div class="eyebrow">step 02 — the gate</div>
+        <h1>Allow <em>access</em>, <span id="greet">friend</span>.</h1>
+        <p class="lede">Your identity cleared. One payment opens the floor for good — lifetime, no renewal.</p>
+        <div class="price-row"><div class="price"><span>$</span>999</div><div class="was">$1,400</div><div class="save">save 29%</div></div>
+        <p class="fine" style="text-align:left;margin:0 0 20px">One-time. Charged once, never again.</p>
+        <ul class="feats">
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Lifetime entry to the allocator feed</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Post suggestions straight to the desk</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Read every host thesis in full</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Weekly room digest</li>
+          <li class="off"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Direct line to hosts</li>
+        </ul>
+        <div class="pays" id="pays">
+          <button class="pay on" data-pay="Card">Card</button>
+          <button class="pay" data-pay="BTC">BTC</button>
+          <button class="pay" data-pay="ETH">ETH</button>
+          <button class="pay" data-pay="USDC">USDC</button>
+        </div>
+        <button class="btn btn-main" id="go2">Pay $999 — unlock access<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+        <button class="link" id="back2">← change account details</button>
+      </div>
+    </section>
+
+    <!-- deposit -->
+    <section class="step" id="sd">
+      <div class="card">
+        <div class="eyebrow">step 02 — payment</div>
+        <h1>Send <em>exact</em> amount.</h1>
+        <p class="lede" id="dlede">Scan or copy the address below. Access opens once a host confirms the transfer.</p>
+        <div class="dep-head"><div class="dep-amt"><span id="damt">$999</span><small id="dsub">amount due</small></div><div class="dep-rail" id="drail">BTC</div></div>
+        <div class="qr-shell"><div class="qr-frame">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div id="qr"></div>
+        </div></div>
+        <div class="addr-box">
+          <div class="addr-lbl"><span>deposit address</span><button class="mini-copy" id="copyAddr"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>copy</button></div>
+          <div class="addr" id="daddr">—</div>
+        </div>
+        <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 9v5M12 17.5v.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><div id="dwarntxt"></div></div>
+        <div class="timer" id="timer"><span>rate held for</span><b id="tval">15:00</b></div>
+        <button class="btn btn-main" id="sent">I've paid<svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button>
+        <button class="link" id="backd">← change payment method</button>
+      </div>
+    </section>
+
+    <!-- pending -->
+    <section class="step" id="sp">
+      <div class="card" style="text-align:center">
+        <div class="pulse-ring"><div class="pulse-core"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div>
+        <div class="eyebrow" style="justify-content:center">queued</div>
+        <h1 style="font-size:27px">Awaiting <em>approval</em>.</h1>
+        <p class="lede" style="margin:0 auto 4px">Your payment is in the queue. A host checks it by hand — usually within the hour. This page updates itself.</p>
+        <dl class="dep-sum">
+          <div><dt>amount</dt><dd id="pAmt">—</dd></div>
+          <div><dt>rail</dt><dd id="pRail">—</dd></div>
+          <div><dt>reference</dt><dd id="pRef">—</dd></div>
+          <div><dt>status</dt><dd style="color:var(--warn)">pending</dd></div>
+        </dl>
+        <p class="fine">Keep this tab open. You'll be moved forward automatically once approved.</p>
+        <button class="btn btn-ghost" id="pCheck" style="margin-top:16px">Check now</button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" id="s3">
+      <div class="vip-card"><div class="vip-inner">
+        <div class="crown"><svg viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8Z"/><path d="M5 19h14"/></svg></div>
+        <div class="seats"><span class="dot"></span>2 seats left this quarter</div>
+        <div class="eyebrow">step 03 — highest clearance</div>
+        <h1>Unlock <em>VIP 9</em>.</h1>
+        <p class="lede">Nine members. One room above the room. Hosts answer in minutes, not days — and positions get sized together.</p>
+        <div class="price-row"><div class="price"><span>$</span>1,500</div><div class="was">per month</div></div>
+        <ul class="feats">
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Everything in standard access</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Direct line to all nine hosts</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Live position sizing sessions</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Early reads before the feed</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Quarterly 1-on-1 with a host</li>
+        </ul>
+        <div class="pays" id="pays3"><button class="pay on" data-pay="Card">Card</button><button class="pay" data-pay="BTC">BTC</button><button class="pay" data-pay="ETH">ETH</button><button class="pay" data-pay="USDC">USDC</button></div>
+        <button class="btn btn-main" id="go3">Unlock VIP 9 — $1,500<svg viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8Z"/></svg></button>
+        <button class="link" id="skip3">stay on standard access for now →</button>
+      </div></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" id="s4">
+      <div class="card">
+        <div class="eyebrow">cleared</div>
+        <h1>You're <em>in</em>.</h1>
+        <p class="lede" id="s4lede">Seat confirmed. Your card is below — keep the handle clean and the room stays open.</p>
+        <div class="idcard">
+          <div class="id-top"><div class="id-ava" id="ava">?</div><div class="id-tier" id="tier">VIP 9</div></div>
+          <div class="id-name" id="cname">—</div><div class="id-handle" id="chandle">@—</div>
+          <div class="id-foot">
+            <div><div class="id-lbl">member id</div><div class="id-val" id="mid">CCS-0000</div></div>
+            <div style="text-align:right"><div class="id-lbl">issued</div><div class="id-val" id="cdate">—</div></div>
+          </div>
+        </div>
+        <div style="margin-top:22px;display:grid;gap:10px">
+          <button class="btn btn-ghost" id="copy">Copy member ID</button>
+          <button class="btn btn-ghost" id="restart">Start over</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- admin login -->
+    <section class="step" id="adminLogin">
+      <div class="card">
+        <div class="eyebrow">restricted</div>
+        <h1>Host <em>sign-in</em>.</h1>
+        <p class="lede">Two steps: password, then a one-time code to your inbox.</p>
+        <div class="steps-note" id="adminStage">step 1 of 2 — password</div>
+        <div class="field" id="fAdminMail"><label for="am">Email</label>
+          <div class="wrap"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><input id="am" type="email" placeholder="host@cryptocrushshow.com" spellcheck="false"></div>
+        </div>
+        <div class="field" id="fAdminPw"><label for="ap">Password</label>
+          <div class="wrap"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="ap" type="password" placeholder="••••••••"></div>
+        </div>
+        <div class="field" id="fAdminCode" style="display:none"><label for="ac">6-digit code</label>
+          <div class="wrap"><input id="ac" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000"></div>
+          <div class="err" id="eac">Wrong or expired code.</div>
+        </div>
+        <button class="btn btn-main" id="adminGo">Sign in</button>
+        <button class="link" id="adminBack" style="width:100%;text-align:center">← back to the funnel</button>
+        <p class="fine">Host accounts only. Codes expire after 10 minutes.</p>
+      </div>
+    </section>
+
+    <!-- admin queue -->
+    <section class="step" id="admin">
+      <div class="card">
+        <div class="eyebrow">host desk</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px">
+          <h1 style="font-size:26px;margin:0">Payment <em>queue</em></h1>
+          <button class="btn btn-ghost btn-sm" id="refresh" style="width:auto">refresh</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b id="stPend">0</b><span>pending</span></div>
+          <div class="stat"><b id="stAppr">0</b><span>approved</span></div>
+          <div class="stat"><b id="stRej">0</b><span>rejected</span></div>
+        </div>
+        <div id="queue"><div class="empty">Nothing in the queue.</div></div>
+        <button class="link" id="adminOut" style="width:100%;text-align:center">sign out →</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="module">
+/* ============================================================
+   CONFIG — fill these in, or leave blank to use the setup screen
+   ============================================================ */
+const CONFIG = {
+  SUPABASE_URL: '',      // e.g. 'https://abcdefgh.supabase.co'
+  SUPABASE_ANON_KEY: ''  // Project Settings → API → anon public
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const steps = ['setup','s1','sConfirm','s2','sd','sp','s3','s4','adminLogin','admin'];
+const segs = [...document.querySelectorAll('.seg')];
+const segOf = {s1:0,sConfirm:0,s2:1,sd:1,sp:1,s3:2,s4:2};
+const S = { user:'', email:'', tier:'std', pay:'Card', amount:999, forWhat:'std', sb:null, pendingId:null, adminStep:1, adminUser:null };
+const ADDR = { BTC:'bc1qg805p5zwg5lqwkct06rnr9uqd9xst428qcyk57', ETH:'0x4C705fAA125F3f5CBa72755dA3C561efbeB9385b', USDC:'0x4C705fAA125F3f5CBa72755dA3C561efbeB9385b' };
+const NET = {
+  BTC:'<b>Bitcoin network only.</b> Not BEP-20, not a Lightning wrapper — wrong-network sends are unrecoverable.',
+  ETH:'<b>Ethereum mainnet (ERC-20) only.</b> Base, Arbitrum and Optimism transfers will not arrive.',
+  USDC:'<b>USDC on Ethereum mainnet (ERC-20) only.</b> Not Base, not Solana. Confirm the network before signing.'
+};
+let timerId=null, left=900, pollId=null;
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2600); }
+function go(name){
+  steps.forEach(id=>$('#'+id).classList.toggle('on', id===name));
+  const seg = segOf[name];
+  segs.forEach((s,i)=>{ s.classList.toggle('done', seg!==undefined && i<seg); s.classList.toggle('on', i===seg); });
+  if(name==='s2') $('#greet').textContent = S.user;
+  if(name==='sd') renderDeposit();
+  if(name==='s4') buildCard();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- backend ---------- */
+const LS = { url:'ccs_url', key:'ccs_key' };
+async function connect(url, key){
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+  S.sb = createClient(url, key);
+  localStorage.setItem(LS.url, url); localStorage.setItem(LS.key, key);
+  $('#modeTxt').textContent = 'live'; $('#modePill').classList.remove('off');
+}
+
+$('#connect').addEventListener('click', async ()=>{
+  const url = $('#sbUrl').value.trim(), key = $('#sbKey').value.trim();
+  const badUrl = !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url);
+  const badKey = key.length < 30;
+  $('#esbUrl').classList.toggle('on', badUrl); $('#esbKey').classList.toggle('on', badKey);
+  if(badUrl || badKey){ toast('Check the URL and key.'); return; }
+  const btn = $('#connect'); btn.disabled = true;
+  try{ await connect(url.replace(/\/$/,''), key); toast('Connected.'); go('s1'); }
+  catch(e){ toast('Could not connect: ' + e.message); }
+  finally{ btn.disabled = false; }
+});
+
+/* counter */
+let n = 300000 + Math.floor(Math.random()*400);
+const fmt = v => v.toLocaleString('en-US');
+$('#count').textContent = fmt(n);
+setInterval(()=>{ n += 1 + Math.floor(Math.random()*3); $('#count').textContent = fmt(n); }, 2600);
+
+/* password */
+const pw=$('#p'), meter=$('#meter');
+pw.addEventListener('input', ()=>{
+  const v=pw.value; let s=0;
+  if(v.length>=8)s++; if(/[A-Z]/.test(v))s++; if(/\d/.test(v))s++; if(/[^A-Za-z0-9]/.test(v))s++;
+  if(v.length>=14)s=4;
+  meter.className='meter'+(v?' s'+s:'');
+});
+$('#eye').addEventListener('click', ()=>{ const on=pw.type==='password'; pw.type=on?'text':'password'; $('#eye').style.color=on?'var(--em)':''; });
+
+const bad = (id,err)=>{ $('#'+id).closest('.wrap').classList.toggle('bad',err); $('#e'+id).classList.toggle('on',err); return err; };
+const valid = ()=>{
+  const u=bad('u', !/^[A-Za-z0-9_]{3,20}$/.test($('#u').value.trim()));
+  const e=bad('e', !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($('#e').value.trim()));
+  const p=bad('p', $('#p').value.length<8);
+  return !u&&!e&&!p;
+};
+['u','e','p'].forEach(id=>$('#'+id).addEventListener('input',()=>{
+  const w=$('#'+id).closest('.wrap'); if(w.classList.contains('bad')){ w.classList.remove('bad'); $('#e'+id).classList.remove('on'); }
+}));
+
+$('#go1').addEventListener('click', async ()=>{
+  if(!valid()){ toast('Check the highlighted fields.'); return; }
+  S.user=$('#u').value.trim(); S.email=$('#e').value.trim();
+  const btn=$('#go1'); btn.disabled=true;
+  try{
+    const { data, error } = await S.sb.auth.signUp({ email:S.email, password:$('#p').value, options:{ data:{ username:S.user } } });
+    if(error) throw error;
+    if(!data.session){ $('#cfmMail').textContent = S.email; go('sConfirm'); }
+    else { toast('Identity verified.'); go('s2'); }
+  }catch(e){ toast(e.message || 'Signup failed.'); }
+  finally{ btn.disabled=false; }
+});
+$('#cfmDone').addEventListener('click', async ()=>{
+  const { data } = await S.sb.auth.getSession();
+  if(data.session){ toast('Confirmed.'); go('s2'); } else toast('Not confirmed yet — check your inbox.');
+});
+$('#cfmResend').addEventListener('click', async ()=>{
+  const { error } = await S.sb.auth.resend({ type:'signup', email:S.email });
+  toast(error ? error.message : 'Link resent.');
+});
+$('#back2').addEventListener('click', ()=>go('s1'));
+
+function railBind(id){ $('#'+id).addEventListener('click', ev=>{
+  const b=ev.target.closest('.pay'); if(!b) return;
+  $('#'+id).querySelectorAll('.pay').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); S.pay=b.dataset.pay;
+}); }
+railBind('pays'); railBind('pays3');
+
+/* QR */
+function makeQR(text){
+  const box=$('#qr'); box.innerHTML='';
+  if(typeof qrcode==='undefined') return;
+  const qr=qrcode(0,'M'); qr.addData(text); qr.make();
+  box.innerHTML = qr.createSvgTag({cellSize:5,margin:0,scalable:true});
+}
+function renderDeposit(){
+  const a=ADDR[S.pay], vip=S.forWhat==='vip';
+  $('#damt').textContent='$'+S.amount.toLocaleString('en-US');
+  $('#dsub').textContent = S.pay==='USDC' ? S.amount+' USDC' : 'amount due';
+  $('#drail').textContent = S.pay + (S.pay==='ETH'||S.pay==='USDC' ? ' · ERC-20' : '');
+  $('#daddr').textContent=a; $('#dwarntxt').innerHTML=NET[S.pay];
+  $('#dlede').textContent = vip ? 'Scan or copy the address. VIP 9 opens once a host confirms.' : 'Scan or copy the address. Access opens once a host confirms.';
+  makeQR(S.pay==='ETH' ? 'ethereum:'+a : a);
+  left=900; clearInterval(timerId); paint();
+  timerId=setInterval(()=>{ left--; paint(); if(left<=0) clearInterval(timerId); },1000);
+}
+function paint(){
+  $('#tval').textContent = String(Math.max(0,Math.floor(left/60))).padStart(2,'0')+':'+String(Math.max(0,left%60)).padStart(2,'0');
+  $('#timer').classList.toggle('low', left<=120);
+}
+$('#copyAddr').addEventListener('click', ()=>{
+  const a=ADDR[S.pay];
+  if(navigator.clipboard) navigator.clipboard.writeText(a).then(()=>toast('Address copied.'),()=>toast('Copy failed.'));
+  else toast('Select and copy manually.');
+});
+function busy(btn,label){ btn.disabled=true; const old=btn.innerHTML; btn.innerHTML='<span class="spin"></span>'+label; return ()=>{ btn.disabled=false; btn.innerHTML=old; }; }
+
+/* submit payment */
+async function submitPayment(){
+  const ref = 'CCS-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  const row = { username:S.user, email:S.email, amount:S.amount, rail:S.pay, status:'pending', reference:ref, tier:S.forWhat==='vip'?'vip9':'std' };
+  const { data:u } = await S.sb.auth.getUser();
+  if(!u.user) throw new Error('Session expired — sign in again.');
+  const { data, error } = await S.sb.from('payments').insert({ ...row, user_id:u.user.id }).select().single();
+  if(error) throw error;
+  S.pendingId = data.id;
+  $('#pAmt').textContent = '$'+S.amount.toLocaleString('en-US');
+  $('#pRail').textContent = S.pay; $('#pRef').textContent = ref;
+  go('sp'); startPolling();
+}
+function startPolling(){
+  clearInterval(pollId);
+  pollId = setInterval(checkStatus, 4000);
+}
+async function checkStatus(){
+  if(!S.pendingId) return;
+  const { data } = await S.sb.from('payments').select('status').eq('id',S.pendingId).single();
+  const st = data && data.status;
+  if(st==='approved'){ clearInterval(pollId); toast('Approved. Welcome in.'); S.tier = S.forWhat==='vip' ? 'vip9':'std'; go('s4'); }
+  if(st==='rejected'){ clearInterval(pollId); toast('Payment rejected — check the rail and try again.'); go('sd'); }
+}
+$('#pCheck').addEventListener('click', ()=>{ checkStatus(); toast('Checked.'); });
+
+$('#sent').addEventListener('click', async ()=>{
+  const done = busy($('#sent'), 'Submitting…');
+  try{ await submitPayment(); }
+  catch(e){ toast(e.message || 'Could not submit.'); }
+  finally{ done(); clearInterval(timerId); }
+});
+
+$('#go2').addEventListener('click', ()=>{
+  if(S.pay==='Card'){ S.amount=999; S.forWhat='std'; toast('Card payments are approved automatically.'); S.tier='std'; go('s4'); }
+  else { S.amount=999; S.forWhat='std'; go('sd'); }
+});
+$('#go3').addEventListener('click', ()=>{
+  if(S.pay==='Card'){ S.tier='vip9'; toast('VIP 9 activated by card.'); go('s4'); }
+  else { S.amount=1500; S.forWhat='vip'; go('sd'); }
+});
+$('#backd').addEventListener('click', ()=>{ clearInterval(timerId); go(S.forWhat==='vip'?'s3':'s2'); });
+$('#skip3').addEventListener('click', ()=>{ S.tier='std'; go('s4'); });
+
+function buildCard(){
+  const h=S.user||'member';
+  $('#cname').textContent=h; $('#chandle').textContent='@'+h.toLowerCase();
+  $('#ava').textContent=h.slice(0,2).toUpperCase();
+  const vip=S.tier==='vip9';
+  $('#tier').textContent = vip?'VIP 9':'Standard';
+  $('#tier').className = 'id-tier'+(vip?'':' std');
+  $('#s4lede').textContent = vip ? 'Top floor. Nine seats. The hosts have your handle — watch the line for your first session.' : 'Seat confirmed. Keep the handle clean and the room stays open. VIP 9 stays available.';
+  $('#mid').textContent = 'CCS-'+(vip?'9':'2')+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  $('#cdate').textContent = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+$('#copy').addEventListener('click', ()=>{
+  const id=$('#mid').textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(id).then(()=>toast('Copied.'),()=>toast(id)); else toast(id);
+});
+$('#restart').addEventListener('click', ()=>{
+  clearInterval(timerId); clearInterval(pollId);
+  ['u','e','p'].forEach(i=>$('#'+i).value='');
+  meter.className='meter'; S.tier='std'; S.pay='Card';
+  document.querySelectorAll('.pay').forEach(p=>p.classList.toggle('on',p.dataset.pay==='Card'));
+  go('s1');
+});
+
+/* ---------- admin ---------- */
+$('#toAdmin1').addEventListener('click', ()=>{ resetAdmin(); go('adminLogin'); });
+$('#adminBack').addEventListener('click', ()=>go('s1'));
+function resetAdmin(){
+  S.adminStep=1;
+  $('#adminStage').textContent='step 1 of 2 — password';
+  $('#fAdminMail').style.display=''; $('#fAdminPw').style.display=''; $('#fAdminCode').style.display='none';
+  $('#adminGo').textContent='Sign in'; $('#ac').value=''; $('#eac').classList.remove('on');
+}
+$('#adminGo').addEventListener('click', async ()=>{
+  if(S.adminStep===1){
+    const mail=$('#am').value.trim(), p=$('#ap').value;
+    if(!mail || !p){ toast('Email and password required.'); return; }
+    const { error } = await S.sb.auth.signInWithPassword({ email:mail, password:p });
+    if(error){ toast(error.message); return; }
+    const { error:e2 } = await S.sb.auth.signInWithOtp({ email:mail, options:{ shouldCreateUser:false } });
+    if(e2){ toast('Code failed: '+e2.message); return; }
+    S.adminUser=mail;
+    S.adminStep=2;
+    $('#adminStage').textContent='step 2 of 2 — one-time code';
+    $('#fAdminMail').style.display='none'; $('#fAdminPw').style.display='none'; $('#fAdminCode').style.display='';
+    $('#adminGo').textContent='Verify code'; $('#ac').focus();
+    toast('Code sent to your inbox.');
+  } else {
+    const code=$('#ac').value.trim();
+    if(code.length!==6){ $('#eac').classList.add('on'); return; }
+    const { error } = await S.sb.auth.verifyOtp({ email:S.adminUser, token:code, type:'email' });
+    if(error){ $('#eac').classList.add('on'); return; }
+    $('#eac').classList.remove('on');
+    toast('Signed in.');
+    go('admin'); loadQueue();
+  }
+});
+$('#adminOut').addEventListener('click', async ()=>{
+  if(S.sb) await S.sb.auth.signOut();
+  resetAdmin(); go('s1');
+});
+$('#refresh').addEventListener('click', loadQueue);
+
+async function loadQueue(){
+  const box=$('#queue');
+  let rows=[];
+  try{
+    const { data, error } = await S.sb.from('payments').select('*').order('created_at',{ascending:false}).limit(60);
+    if(error) throw error;
+    rows = data||[];
+  }catch(e){ box.innerHTML='<div class="empty">Could not load: '+e.message+'</div>'; return; }
+  const pend = rows.filter(r=>r.status==='pending');
+  $('#stPend').textContent=pend.length;
+  $('#stAppr').textContent=rows.filter(r=>r.status==='approved').length;
+  $('#stRej').textContent=rows.filter(r=>r.status==='rejected').length;
+  if(!pend.length){ box.innerHTML='<div class="empty">Queue is clear.<br>New payments land here.</div>'; return; }
+  box.innerHTML='';
+  pend.forEach(r=>{
+    const el=document.createElement('div'); el.className='q-item';
+    const when = new Date(r.created_at||Date.now()).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    el.innerHTML = `
+      <div class="q-top"><div><div class="q-name"></div><div class="q-mail"></div></div><div class="q-amt">$${Number(r.amount).toLocaleString('en-US')}</div></div>
+      <div class="q-meta"><span class="tag em"></span><span class="tag"></span><span class="tag wait">pending</span></div>
+      <div class="q-acts"><button class="btn btn-approve">Approve</button><button class="btn btn-reject">Reject</button></div>`;
+    el.querySelector('.q-name').textContent = r.username || 'unnamed';
+    el.querySelector('.q-mail').textContent = r.email || '';
+    el.querySelector('.tag.em').textContent = r.rail || 'card';
+    el.querySelector('.tag:not(.em):not(.wait)').textContent = when;
+    el.querySelector('.btn-approve').addEventListener('click', ()=>review(r.id,'approved',el));
+    el.querySelector('.btn-reject').addEventListener('click', ()=>review(r.id,'rejected',el));
+    box.appendChild(el);
+  });
+}
+async function review(id, status, el){
+  el.style.opacity='.45';
+  try{
+    const { error } = await S.sb.from('payments').update({ status, reviewed_at:new Date().toISOString() }).eq('id',id);
+    if(error) throw error;
+    toast('Marked '+status+'.'); loadQueue();
+  }catch(e){ el.style.opacity='1'; toast(e.message||'Update failed.'); }
+}
+
+/* boot */
+(async function(){
+  if(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY){
+    try{ await connect(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY); go('s1'); return; }
+    catch(e){ /* fall through to setup */ }
+  }
+  const url = localStorage.getItem(LS.url), key = localStorage.getItem(LS.key);
+  if(url && key){ try{ await connect(url,key); go('s1'); return; }catch(e){} }
+  go('setup');
+})();
+</script>
+</body>
+</html>
